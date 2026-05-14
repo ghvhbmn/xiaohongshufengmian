@@ -6,6 +6,7 @@ const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
 export const runtime = "nodejs";
 
+import { getMockCoverAiResult } from "@/lib/cover-ai-mock";
 import { saveUpload } from "@/lib/storage";
 import { addUploadRecord } from "@/lib/upload-records";
 import type { UploadRecord } from "@/types/upload";
@@ -90,6 +91,11 @@ export async function POST(req: Request) {
       );
     }
 
+    const aiResult = getMockCoverAiResult({
+      originalFilename: file.name,
+      mimeType: file.type,
+    });
+
     return NextResponse.json({
       success: true,
       filename: file.name,
@@ -99,6 +105,7 @@ export async function POST(req: Request) {
       size: file.size,
       type: file.type,
       record,
+      aiResult,
     });
   } catch (e) {
     const err = e as Error & { step?: "saveUpload" | "addUploadRecord" };

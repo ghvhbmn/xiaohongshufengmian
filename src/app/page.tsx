@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
+import type { CoverAiResult } from "@/types/cover-ai";
 import type { UploadRecord } from "@/types/upload";
 
 function formatFileSize(bytes: number) {
@@ -36,6 +37,7 @@ export default function Home() {
     size: number;
     type: string;
     record?: UploadRecord;
+    aiResult?: CoverAiResult;
   } | null>(null);
 
   const fileMeta = useMemo(() => {
@@ -164,6 +166,7 @@ export default function Home() {
             size: number;
             type: string;
             record?: UploadRecord;
+            aiResult?: CoverAiResult;
           }
         | { success: false; error?: string };
 
@@ -416,6 +419,49 @@ export default function Home() {
                           height={1200}
                           className="h-auto w-full"
                         />
+                      </div>
+                    ) : null}
+
+                    {uploadResult?.aiResult ? (
+                      <div className="mt-4 rounded-xl border border-zinc-200 bg-white p-4 text-left shadow-sm dark:border-white/10 dark:bg-black">
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                            AI 生成建议
+                          </p>
+                          <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
+                            Mock
+                          </span>
+                        </div>
+                        <p className="mt-3 text-base font-semibold leading-snug tracking-tight text-zinc-950 dark:text-zinc-50">
+                          {uploadResult.aiResult.title}
+                        </p>
+                        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+                          {uploadResult.aiResult.subtitle}
+                        </p>
+                        <dl className="mt-4 space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
+                          <div className="flex gap-2">
+                            <dt className="shrink-0 font-medium text-zinc-500 dark:text-zinc-400">
+                              风格
+                            </dt>
+                            <dd>{uploadResult.aiResult.style}</dd>
+                          </div>
+                          <div className="flex gap-2">
+                            <dt className="shrink-0 font-medium text-zinc-500 dark:text-zinc-400">
+                              排版
+                            </dt>
+                            <dd className="min-w-0">{uploadResult.aiResult.layout}</dd>
+                          </div>
+                        </dl>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {uploadResult.aiResult.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
+                            >
+                              #{t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     ) : null}
 
